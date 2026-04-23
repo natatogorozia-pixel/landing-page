@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>რეგისტრაციის ფორმა</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        form {
+            background: #e9e9e9;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+
+        fieldset {
+            border: 1px solid #aaa;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+
+        legend {
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-top: 8px;
+        }
+
+        input, select, textarea {
+            margin-top: 4px;
+            padding: 5px;
+        }
+
+        .inline-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .inline-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 0;
+        }
+
+        .buttons {
+            margin-top: 10px;
+        }
+
+        .media {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>რეგისტრაციის ფორმა</h2>
+
+<form action="/submit" method="post">
+
+    <!-- პირადი ინფორმაცია -->
+    <fieldset>
+        <legend>პირადი ინფორმაცია</legend>
+
+        <label>სახელი:
+            <input type="text" name="name" placeholder="შეიყვანე სახელი" required maxlength="20">
+        </label>
+
+        <label>ელ-ფოსტა:
+            <input type="email" name="email" placeholder="example@mail.com" required>
+        </label>
+
+        <label>პაროლი:
+            <input type="password" name="password" required minlength="6">
+        </label>
+
+        <label>ასაკი:
+            <input type="number" name="age" min="18" max="65">
+        </label>
+
+        <label>დაბადების თარიღი:
+            <input type="date" name="date">
+        </label>
+    </fieldset>
+
+    <!-- სქესი -->
+    <fieldset>
+        <legend>სქესი</legend>
+
+        <div class="inline-group">
+            <label>
+                <input type="radio" name="gender" value="female">
+                ქალი
+            </label>
+
+            <label>
+                <input type="radio" name="gender" value="male">
+                მამაკაცი
+            </label>
+        </div>
+    </fieldset>
+
+    <!-- ტექნოლოგიები -->
+    <fieldset>
+        <legend>ტექნოლოგიები</legend>
+
+        <div class="inline-group">
+            <label>
+                <input type="checkbox" name="tech" value="HTML">
+                HTML
+            </label>
+
+            <label>
+                <input type="checkbox" name="tech" value="CSS">
+                CSS
+            </label>
+
+            <label>
+                <input type="checkbox" name="tech" value="JavaScript">
+                JavaScript
+            </label>
+        </div>
+    </fieldset>
+
+    <!-- კურსი -->
+    <fieldset>
+        <legend>აირჩიე კურსი</legend>
+
+        <select name="course" required>
+            <option value="">-- აირჩიე --</option>
+            <option value="frontend">Front-end</option>
+            <option value="backend">Back-end</option>
+            <option value="fullstack">Fullstack</option>
+        </select>
+    </fieldset>
+
+    <!-- დამატებითი ინფორმაცია -->
+    <fieldset>
+        <legend>დამატებითი ინფორმაცია</legend>
+
+        <label>შეტყობინება:</label>
+        <textarea name="message" placeholder="დაწერე ტექსტი..." rows="4"></textarea>
+
+        <label>ატვირთე ფაილი:</label>
+        <input type="file" name="file">
+    </fieldset>
+
+    <!-- დადასტურება -->
+    <fieldset>
+        <legend>დადასტურება</legend>
+
+        <label>
+            <input type="checkbox" name="agree" required>
+            ვეთანხმები წესებს
+        </label>
+    </fieldset>
+
+    <div class="buttons">
+        <button type="submit">გაგზავნა</button>
+        <button type="reset">გასუფთავება</button>
+    </div>
+
+</form>
+
+<!-- მულტიმედია -->
+<div class="media">
+    <h2>მულტიმედია</h2>
+
+    <!-- ვიდეო -->
+    <video width="400" controls autoplay muted loop poster="poster.jpg">
+        <source src="video.mp4" type="video/mp4">
+       
+    </video>
+
+    <br><br>
+
+    <!-- აუდიო -->
+    <audio controls loop>
+        <source src="audio.mp3" type="audio/mpeg">
+        თქვენი ბრაუზერი არ უჭერს მხარს აუდიოს.
+    </audio>
+
+    <br><br>
+
+    <!-- YouTube -->
+    <iframe width="400" height="250"
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        title="YouTube video"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+    </iframe>
+</div>
+
+</body>
+</html>
